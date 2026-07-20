@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel — Lost & Found</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="container-fluid bodybg">
+
+    <nav class="myNav mb-3">
+      <div class="container-fluid">
+        <img class="logo" src="./images/s-latter-logo_795228-18-removebg-preview.png" alt="" width="42" height="42">
+        <a class="navbar-brand">Admin Panel</a>
+        <a href="dashboard.html" class="btn MyBtn">← Back to Dashboard</a>
+        <button class="btn" id="userInfo" onclick="userInfo()"></button>
+      </div>
+    </nav>
+
+    <div id="adminBox" class="d-none admin-layout">
+
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <button class="sidebar-link active" data-view="overview" onclick="setAdminView('overview')">📊 Overview</button>
+        <button class="sidebar-link" data-view="complaints" onclick="setAdminView('complaints')">📋 Manage Complaints</button>
+        <button class="sidebar-link" data-view="users" onclick="setAdminView('users')">👥 Manage Users</button>
+      </div>
+
+      <!-- Main content -->
+      <div class="admin-main">
+
+        <!-- Overview view -->
+        <div id="overviewView">
+          <h4 class="mb-3">Overview</h4>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-label">Total Complaints</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statLost">0</div>
+              <div class="stat-label">Lost Items</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statFound">0</div>
+              <div class="stat-label">Found Items</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statPending">0</div>
+              <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statHandedIn">0</div>
+              <div class="stat-label">Handed In</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statUsers">0</div>
+              <div class="stat-label">Unique Reporters</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manage complaints view -->
+        <div id="complaintsView" class="d-none">
+          <h4 class="mb-3">Manage Complaints</h4>
+          <div class="d-flex gap-2 mb-3 flex-wrap" id="adminFilterTabs">
+            <button class="btn btn-sm filterBtn active" data-filter="all" onclick="setAdminFilter('all')">All</button>
+            <button class="btn btn-sm filterBtn" data-filter="lost" onclick="setAdminFilter('lost')">Lost</button>
+            <button class="btn btn-sm filterBtn" data-filter="found" onclick="setAdminFilter('found')">Found</button>
+            <button class="btn btn-sm filterBtn" data-filter="pending" onclick="setAdminFilter('pending')">Pending</button>
+            <button class="btn btn-sm filterBtn" data-filter="handed_in" onclick="setAdminFilter('handed_in')">Handed In</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table admin-table table-complaints align-middle">
+                  <th>Type</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Location</th>
+                  <th>Reported By</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Manage users view -->
+        <div id="usersView" class="d-none">
+          <h4 class="mb-3">Manage Users</h4>
+          <div class="table-responsive">
+            <table class="table admin-table table-users align-middle">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th>Total Complaints</th>
+                  <th>Lost</th>
+                  <th>Found</th>
+                  <th>Pending</th>
+                  <th>Handed In</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>
