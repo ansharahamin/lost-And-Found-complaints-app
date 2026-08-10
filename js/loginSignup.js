@@ -53,6 +53,7 @@ register_btn.addEventListener('click', async (e) => {
         if (error) {
             console.log(error);
             alert("Error signing up. Please try again.");
+            return; 
         }
         console.log(data);
         window.location.href = "dashboard.html"; // Redirect to dashboard page after successful signup
@@ -75,6 +76,7 @@ login_btn.addEventListener('click', async (e) => {
             password: password,
             if(error) {
                 console.log(error.message)
+                return; 
             }
         })
         console.log(data)
@@ -115,7 +117,28 @@ signInWithGoogle.addEventListener('click', async () => {
         console.log("Google login error:", error.message);
     }
 })
+var forgotPasswordLink = document.getElementById('forgotPasswordLink');
+forgotPasswordLink.addEventListener('click', async (e) => {
+  e.preventDefault();
 
+  const email = l_emailInput.value.trim();
+  if (!email) {
+    alert("Pehle apna email likhein, phir 'Forgot Password' pe click karein.");
+    return;
+  }
+
+  const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + '/reset-password.html'
+  });
+
+  if (error) {
+    console.log(error);
+    alert("Error: " + error.message);
+    return;
+  }
+
+  alert("Password reset link aapke email pe bhej diya gaya hai. Email check karein.");
+});
 // ─── Auth State Listener ──────────────────────────────────────────────────────
 // Only auto-redirects on INITIAL_SESSION if user is already logged in.
 // SIGNED_IN redirect removed to avoid race conditions with the login button handler.

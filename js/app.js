@@ -1,7 +1,7 @@
 import supabase from "./supabase.js";
 
 // 👇 apna admin email yahan daal dein
-const ADMIN_EMAIL = "admin@gmail.com";
+const ADMIN_EMAIL = "insharahamin1250@gmail.com";
 
 var cardImg;
 var editID;
